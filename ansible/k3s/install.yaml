@@ -17,7 +17,7 @@
 
     # Default swap usage is 60. It might be using Swap even there is resource in RAM
     - name: Decrease swap usage
-      ansible.builtin.sysctl:
+      ansible.posix.sysctl:
         name: vm.swappiness
         value: '10'
         state: present
