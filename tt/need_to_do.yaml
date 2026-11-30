@@ -1,0 +1,17 @@
+# Add this in grafana values.yaml
+# Think about using variable in db password part
+
+datasources:
+  datasources.yaml:
+    apiVersion: 1
+    datasources:
+      - name: PostgreSQL
+        type: postgres
+        url: postgresql:5432
+        database: event_intelligence
+        user: db_user
+        secureJsonData:
+          password: $__env{DB_PASSWORD} # 환경변수 또는 Secret 마운트 활용
+        jsonData:
+          sslmode: disable
+          postgresVersion: 1600
