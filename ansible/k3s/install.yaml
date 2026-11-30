@@ -3,11 +3,11 @@
   become: true
 
   tasks:
-    - name: Create 2GB swap file if not exists
+    - name: Create 4GB swap file if not exists
       ansible.builtin.shell:
         cmd: |
           set -euo pipefail
-          fallocate --length 2G /swapfile
+          fallocate --length 4G /swapfile
           chmod 600 /swapfile
           mkswap /swapfile
           swapon /swapfile
@@ -15,12 +15,21 @@
         executable: /bin/bash
         creates: /swapfile
 
+    # Default swap usage is 60. It might be using Swap even there is resource in RAM
+    - name: Decrease swap usage
+      ansible.builtin.sysctl:
+        name: vm.swappiness
+        value: '10'
+        state: present
+        reload: true
+
     - name: Install required packages
       ansible.builtin.apt:
         name:
           - curl
           - unzip
           - python3-kubernetes
+          - bash-completion
         state: present
         update_cache: true
 
@@ -58,6 +67,18 @@
         INSTALL_K3S_EXEC: "server --disable=traefik --disable=servicelb"
       args:
         creates: /etc/rancher/k3s/k3s.yaml
+
+    - name: Set global KUBECONFIG and kubectl bash completion for all users
+      ansible.builtin.copy:
+        dest: /etc/profile.d/k3s-env.sh
+        mode: "0644"
+        content: |
+          export KUBECONFIG=/etc/rancher/k3s/k3s.yaml
+          if [ -n "$BASH_VERSION" ]; then
+            source <(kubectl completion bash)
+            alias k=kubectl
+            complete -o default -F __start_kubectl k
+          fi
 
     - name: Start and Enable k3s service
       ansible.builtin.systemd:

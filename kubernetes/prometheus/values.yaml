@@ -1,6 +1,13 @@
-grafana:
-  enabled: false
+kube-prometheus-stack:
+  grafana:
+    enabled: false
 
-prometheus:
-  prometheusSpec:
-    serviceMonitorSelectorNilUsesHelmValues: false
+  prometheus:
+    prometheusSpec:
+      serviceMonitorSelectorNilUsesHelmValues: false
+      retention: 2d
+      resources:
+        requests:
+          memory: 256Mi
+        limits:
+          memory: 512Mi
