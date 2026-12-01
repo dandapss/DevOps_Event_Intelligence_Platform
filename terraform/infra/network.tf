@@ -74,14 +74,6 @@ resource "aws_security_group" "seob_sg" {
   description = "Access for the EIP EC2 instance"
   vpc_id      = aws_vpc.seob_vpc.id
 
-  ingress {
-    description = "Grafana access"
-    from_port   = 3000
-    to_port     = 3000
-    protocol    = "tcp"
-    cidr_blocks = ["10.122.10.58/32"]
-  }
-
   egress {
     from_port   = 0
     to_port     = 0
