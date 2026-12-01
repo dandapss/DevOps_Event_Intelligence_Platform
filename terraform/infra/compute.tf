@@ -53,5 +53,3 @@ resource "aws_instance" "seob_vm" {
 #
 #  depends_on = [aws_s3_bucket.seob_s3]
 #}
-# Create separate bucket for cloudtrail
-# Add Cloudtrail as an update later

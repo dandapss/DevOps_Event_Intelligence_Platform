@@ -67,4 +67,3 @@ resource "aws_iam_role_policy" "postgresql_parameter_read" {
   role   = aws_iam_role.seob_role.id
   policy = data.aws_iam_policy_document.postgresql_parameter_read.json
 }
-
