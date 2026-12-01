@@ -79,7 +79,7 @@ resource "aws_security_group" "seob_sg" {
     from_port   = 3000
     to_port     = 3000
     protocol    = "tcp"
-    cidr_blocks = "10.122.10.58/32"
+    cidr_blocks = ["10.122.10.58/32"]
   }
 
   egress {
