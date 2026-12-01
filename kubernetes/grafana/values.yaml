@@ -12,6 +12,9 @@ grafana:
   ingress:
     enabled: false
 
+  initChownData:
+    enabled: false
+
   datasources:
     datasources.yaml:
       apiVersion: 1
