@@ -71,8 +71,16 @@ resource "aws_route_table_association" "seob_r_associate" {
 #----------------#
 resource "aws_security_group" "seob_sg" {
   name        = "seob-ec2"
-  description = "Outbound access for the EIP EC2 instance"
+  description = "Access for the EIP EC2 instance"
   vpc_id      = aws_vpc.seob_vpc.id
+
+  ingress {
+    description = "Grafana access"
+    from_port   = 3000
+    to_port     = 3000
+    protocol    = "tcp"
+    cidr_blocks = "10.122.10.58/32"
+  }
 
   egress {
     from_port   = 0
