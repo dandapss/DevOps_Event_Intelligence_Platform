@@ -130,8 +130,13 @@ In PostgreSQL, unique constraints and 'ON CONFLICT DO NOTHING' ensure that re-ru
 
 
 ## Monitoring and alerts
-Pictures will be added
 
+Dashboard Location: *kubernetes/grafana/dashboard/Manage_Resource.json*
+<img width="1647" height="880" alt="Seob_Manage_Resource" src="https://github.com/user-attachments/assets/c279da85-fd45-4a76-9472-cf09dedd52eb" />
+
+
+Dashboard Location: *kubernetes/grafana/dashboard/Stock_Information.json*
+<img width="1622" height="904" alt="Seob_Stock_Information" src="https://github.com/user-attachments/assets/b61367c9-5c2a-4700-9673-0f6b162bb37a" />
 
 
 ## Troubleshoot
