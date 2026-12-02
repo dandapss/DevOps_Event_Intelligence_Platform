@@ -68,7 +68,7 @@ flowchart TB
 
   GHCR -->|Image pull| Stock
   GHCR -->|Image pull| News
-  Monitoring -->|Alert notifications| Discord[Discord]
+  Monitoring -->|Alert notifications| Telegram[Telegram]
   EC2 -->|GetParameter| SSM[(AWS Systems Manager Parameter Store)]
   Ansible -->|Creates Secret| Secret
   StockSource[Yahoo Finance via yfinance] --> Stock
@@ -92,10 +92,10 @@ flowchart TB
 - GitHub Actions uses OIDC to get temporary AWS credentials. No static access keys stored in secrets
 - On the AWS side, EC2 security group blocks all inbound traffic
 - Ansible connects to the instance through SSM instead of SSH
-- Argo CD pulls manifests from GitHub over outbound HTTPS </br>
+- Argo CD pulls manifests from GitHub over outbound HTTPS
 
 ### Lightweight K3s access
-Ansible installs K3s without Traefik or ServiceLB to save resources. Everything runs on internal cluster services, and I access Grafana or Argo CD on demand via SSM sessions and 'kubectl port-forward'
+Ansible installs K3s without Traefik or ServiceLB to save resources. Everything runs on internal cluster services, and I accessed Grafana or Argo CD on demand via *kubectl port-forward* in SSM session.
 
 ### Kubernetes manages database storage
 Rather than creating and attaching an EBS volume in Terraform, Kubernetes manages the database storage lifecycle directly. PostgreSQL requests a 2GB PersistentVolumeClaim(PVC), and Kubernetes uses the EBS CSI driver which creates an encrypted 'gp3' volume and mounts it to the PostgreSQL Pod.
@@ -103,7 +103,7 @@ Rather than creating and attaching an EBS volume in Terraform, Kubernetes manage
 ### Split Terraform states
 Terraform code is split into two roots:
 - **terraform/backend** : Creates the S3 state bucket
-- **terraform/infra** : Builds the VPC, EC2, and IAM roles.
+- **terraform/infra** : Builds the VPC, EC2, and IAM roles
 Keeping them separate avoids circular dependencies when bootstrapping from scratch.
 
 ### Idempotent collectors
@@ -122,17 +122,17 @@ In PostgreSQL, unique constraints and 'ON CONFLICT DO NOTHING' ensure that re-ru
 
 ## How deployments work
 1. **Bootstrap** : 
-  - Run '.github/workflows/terraform_bootstrap_init.yaml' to set S3 bucket. 
-  - Run '.github/workflows/CI.yaml' to validate each file and deploy AWS infrastructure.
-  - Once Ansible finishes installing Argo CD, apply 'kubernetes/argocd/root-app.yaml' manually one time.
-2. **App updates** : Pushing changes under 'src/' to 'main' branch triggers GitHub Actions to build the updated image. Commit SHA tag will be updated into the Kustomize manifest, and Argo CD detects the commit and rolls out the new image.
-3. **Infra updates** : Terraform and Ansible run through their own workflows when infrastructure or server config files change. It keeps infra and app deployments cleanly separated.
+    - Run *.github/workflows/terraform_bootstrap_init.yaml* to set S3 bucket
+    - Run *.github/workflows/CI.yaml* to validate each file and deploy AWS infrastructure
+    - Once Ansible finishes installing Argo CD, apply *kubernetes/argocd/root-app.yaml* manually one time
+2. **App updates** : Pushing changes under *src/* to *main* branch triggers GitHub Actions to build the updated image. Commit SHA tag will be updated into the Kustomize manifest, and Argo CD detects the commit and rolls out the new image
+3. **Infra updates** : Terraform and Ansible run through their own workflows when infrastructure or server config files change. It keeps infra and app deployments cleanly separated
 
 
 ## Monitoring and alerts
-Picture needed
+Pictures will be added
 
 
 
 ## Troubleshoot
-List needed
+List will be added
