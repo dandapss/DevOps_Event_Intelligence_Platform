@@ -129,14 +129,16 @@ In PostgreSQL, unique constraints and 'ON CONFLICT DO NOTHING' ensure that re-ru
 3. **Infra updates** : Terraform and Ansible run through their own workflows when infrastructure or server config files change. It keeps infra and app deployments cleanly separated
 
 
-## Monitoring and alerts
-
+## Pictures
+### Dashboard
 Dashboard Location: *kubernetes/grafana/dashboard/Manage_Resource.json*
 <img width="1647" height="880" alt="Seob_Manage_Resource" src="https://github.com/user-attachments/assets/c279da85-fd45-4a76-9472-cf09dedd52eb" />
 
-
 Dashboard Location: *kubernetes/grafana/dashboard/Stock_Information.json*
 <img width="1622" height="904" alt="Seob_Stock_Information" src="https://github.com/user-attachments/assets/b61367c9-5c2a-4700-9673-0f6b162bb37a" />
+
+### Database
+<img width="1335" height="490" alt="Seob_Database" src="https://github.com/user-attachments/assets/077bb086-d220-4285-b290-781962ef8f50" />
 
 
 ## Troubleshoot
