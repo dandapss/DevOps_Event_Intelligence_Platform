@@ -140,6 +140,9 @@ Dashboard Location: *kubernetes/grafana/dashboard/Stock_Information.json*
 ### Database
 <img width="1335" height="490" alt="Seob_Database" src="https://github.com/user-attachments/assets/077bb086-d220-4285-b290-781962ef8f50" />
 
+### Kubernetes Pods & Statefulsets
+<img width="1029" height="649" alt="image" src="https://github.com/user-attachments/assets/3cff41fc-e780-4c04-a313-a39349cca599" />
+
 
 ## Troubleshoot
 List will be added
