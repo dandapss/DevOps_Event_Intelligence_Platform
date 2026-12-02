@@ -75,6 +75,7 @@
         content: |
           export KUBECONFIG=/etc/rancher/k3s/k3s.yaml
           if [ -n "$BASH_VERSION" ]; then
+            source /usr/share/bash-completion/bash_completion
             source <(kubectl completion bash)
             alias k=kubectl
             complete -o default -F __start_kubectl k
