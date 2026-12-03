@@ -143,6 +143,3 @@ Dashboard Location: *kubernetes/grafana/dashboard/Stock_Information.json*
 ### Kubernetes Pods & Statefulsets
 <img width="1029" height="649" alt="image" src="https://github.com/user-attachments/assets/3cff41fc-e780-4c04-a313-a39349cca599" />
 
-
-## Troubleshoot
-List will be added
