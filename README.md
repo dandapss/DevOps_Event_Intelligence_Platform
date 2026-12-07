@@ -17,6 +17,19 @@ Each tool handles one clear part of the job:
 
 ## Architecture
 
+<details>
+<summary>Simple Architecture (Click to expand)</summary>
+
+<img width="1407" height="684" alt="image" src="https://github.com/user-attachments/assets/13b6e5e4-fc91-447e-afe3-b0ef7f76337a" />
+
+</details>
+
+<img width="1376" height="1848" alt="EIP Diagram" src="https://github.com/user-attachments/assets/bc768d59-5920-4c24-83fa-2a98f37701ab" />
+
+
+
+## Architecture
+
 ~~~mermaid
 flowchart TB
   Developer[Developer] --> Repo[Git repository]
