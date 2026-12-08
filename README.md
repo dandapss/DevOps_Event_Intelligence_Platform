@@ -18,13 +18,14 @@ Each tool handles one clear part of the job:
 ## Architecture
 
 <details>
-<summary>Simple Architecture (Click to expand)</summary>
+<summary>Detailed Architecture (Click to expand)</summary>
 
-<img width="1407" height="684" alt="image" src="https://github.com/user-attachments/assets/13b6e5e4-fc91-447e-afe3-b0ef7f76337a" />
+<img width="1622" height="1848" alt="Seob_EIP_Diagram_Detailed" src="https://github.com/user-attachments/assets/80b93ec9-34a6-4b4e-aeef-fe3f7d8e8272" />
 
 </details>
 
-<img width="1376" height="1848" alt="EIP Diagram" src="https://github.com/user-attachments/assets/bc768d59-5920-4c24-83fa-2a98f37701ab" />
+<img width="1428" height="706" alt="Seob_EIP_Diagram_Simple" src="https://github.com/user-attachments/assets/89537f64-845f-4b8c-a0dd-8d00c90d3da6" />
+
 
 
 ## Key design decisions
