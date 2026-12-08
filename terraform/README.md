@@ -45,7 +45,7 @@ flowchart TB
     IGW[Internet Gateway]
     Route[Default internet route]
     SG[Security group]
-    EC2["Ubuntu 24.04 EC2<br/>t3.micro default<br/>20 GiB encrypted gp3 root disk<br/>IMDSv2 required"]
+    EC2["Ubuntu 24.04 EC2<br/>t3.large default<br/>20 GiB encrypted gp3 root disk<br/>IMDSv2 required"]
     Role["EC2 role and instance profile<br/>SSM, CloudWatch, EBS CSI permissions"]
     Outputs["Instance ID and public IP outputs"]
 
