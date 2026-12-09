@@ -4,5 +4,5 @@ AWS-0132
 # Allow all the egress from EC2
 AWS-0104
 
-# Allow to use public subnet (Budget issue)
+# Allow to use public subnet(Budget issue)
 AWS-0164
