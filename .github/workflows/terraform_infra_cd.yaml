@@ -4,6 +4,7 @@ name: Terraform infra CD
 
 on:
   workflow_call:
+  workflow_dispatch:
 
 permissions:
   contents: read

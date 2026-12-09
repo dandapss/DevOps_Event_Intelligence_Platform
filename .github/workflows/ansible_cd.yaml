@@ -3,7 +3,7 @@ name: Ansible CD
 
 on:
   workflow_call:
-  workflows_dispatch:
+  workflow_dispatch:
 
 permissions:
   contents: read
