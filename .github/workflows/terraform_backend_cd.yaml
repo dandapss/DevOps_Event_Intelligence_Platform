@@ -1,7 +1,10 @@
+# Created by. Seob
+
 name: Terraform backend CD
 
 on:
   workflow_call:
+  workflow_dispatch:
 
 permissions:
   contents: read

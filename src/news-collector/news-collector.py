@@ -1,3 +1,5 @@
+# Created by. Seob
+
 import os
 import calendar
 from datetime import datetime, timezone
@@ -42,27 +44,24 @@ def get_news_data(symbol: str):
   return feed.entries
 
 def save_news(data: dict, conn):
-  # conn = get_connection()
-
-  # try:
-    with conn.cursor() as cur:
-      cur.execute(
-        """
-        INSERT INTO stock_news
-        (symbol,title,summary,published_at,url,collected_at)
-        VALUES
-        (%s,%s,%s,%s,%s,%s)
-        ON CONFLICT (url) DO NOTHING
-        """,
-        (
-          data["symbol"],
-          data["title"],
-          data["summary"],
-          data["published_at"],
-          data["url"],
-          data["collected_at"]
-        )
+  with conn.cursor() as cur:
+    cur.execute(
+      """
+      INSERT INTO stock_news
+      (symbol,title,summary,published_at,url,collected_at)
+      VALUES
+      (%s,%s,%s,%s,%s,%s)
+      ON CONFLICT (url) DO NOTHING
+      """,
+      (
+        data["symbol"],
+        data["title"],
+        data["summary"],
+        data["published_at"],
+        data["url"],
+        data["collected_at"]
       )
+    )
 
 def main():
   try:

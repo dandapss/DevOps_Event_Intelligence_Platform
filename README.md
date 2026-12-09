@@ -97,5 +97,4 @@ In PostgreSQL, unique constraints and 'ON CONFLICT DO NOTHING' ensure that re-ru
 <img width="1029" height="649" alt="image" src="https://github.com/user-attachments/assets/3cff41fc-e780-4c04-a313-a39349cca599" />
 
 ### Telegram Alert
-<img width="1080" height="2081" alt="Seob_EIP_Alert" src="https://github.com/user-attachments/assets/e801274f-2f32-455c-b7e4-ca1dc39ba148" />
-
+<img width="450" height="867" alt="Seob_EIP_Alert" src="https://github.com/user-attachments/assets/e801274f-2f32-455c-b7e4-ca1dc39ba148" />

@@ -1,3 +1,5 @@
+# To deploy specific SHA256 digest
+
 dependencies:
 - name: postgresql
   repository: https://charts.bitnami.com/bitnami

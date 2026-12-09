@@ -1,3 +1,6 @@
+# Created by. Seob
+# Deploy this application and all the basic kubernetes environment will be deployed.
+
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:

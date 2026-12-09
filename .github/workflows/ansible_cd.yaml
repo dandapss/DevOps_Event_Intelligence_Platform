@@ -3,6 +3,7 @@ name: Ansible CD
 
 on:
   workflow_call:
+  workflows_dispatch:
 
 permissions:
   contents: read
@@ -10,6 +11,7 @@ permissions:
 
 concurrency:
   group: ansible
+  cancel-in-progress: false
 
 jobs:
   ansible-run:

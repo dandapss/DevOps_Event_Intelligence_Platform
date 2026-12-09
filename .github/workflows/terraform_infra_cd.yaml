@@ -1,3 +1,5 @@
+# Created by. Seob
+
 name: Terraform infra CD
 
 on:
@@ -9,6 +11,7 @@ permissions:
 
 concurrency:
   group: terraform
+  cancel-in-progress: false
 
 jobs:
   terraform-apply:
@@ -31,6 +34,7 @@ jobs:
       - name: Terraform Init
         run: terraform init
 
+# Sometime aws resource gets tainted and made error at this stage.
 #      - name: Clear taint markers when present
 #        shell: bash
 #        run: |

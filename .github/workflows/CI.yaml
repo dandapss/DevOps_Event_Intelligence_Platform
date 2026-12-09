@@ -1,3 +1,4 @@
+# Created by. Seob
 # Created 9th of November 2026.
 # Last update 25th of November 2026.
 
@@ -31,6 +32,10 @@ permissions:
   contents: read
   pull-requests: read
   id-token: write
+
+concurrency:
+  group: main
+  cancel-in-progress: false
 
 jobs:
 

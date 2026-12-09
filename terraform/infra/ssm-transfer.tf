@@ -1,3 +1,5 @@
+# Created by. Seob
+
 resource "aws_s3_bucket" "ansible_ssm_transfer" {
   bucket = "eip-ansible-ssm-transfer-236608206962-eu-central-1"
 }

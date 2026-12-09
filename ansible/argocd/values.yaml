@@ -1,8 +1,10 @@
+# Created by. Seob
+
 server:
   service:
     type: NodePort
 
-# using "server.insecure: true" becuase it is Lab
-configs:
-  params:
-    server.insecure: true
+# using "server.insecure: true" for the Lab environment
+#configs:
+#  params:
+#    server.insecure: true
